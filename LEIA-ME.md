@@ -1,10 +1,9 @@
-# Atualização V1.3.1
-1. Exporte uma cópia de segurança na versão atual.
-2. Envie somente index.html à raiz do repositório, substituindo o anterior.
-3. Abra o site existente pelo Chrome; confira o cabeçalho V1.3.1.
-4. Acesse Corrida, escolha a semana e registre a sessão.
-5. Teste vídeos, cronômetro, histórico e exportação.
+# Atualização V1.4.0
 
-O plano original de musculação continua disponível. Os ritmos de corrida são estimativas condicionadas à recuperação e ao teste intermediário. Não envie o ZIP fechado nem os seus dados pessoais ao GitHub.
+1. Exporte a cópia de segurança na aba Progresso. Não envie esse JSON ao GitHub.
+2. Substitua index.html na raiz da branch main.
+3. Após a publicação, abra o mesmo endereço HTTPS pelo navegador.
+4. Abra Progresso, escolha o período e consulte seus indicadores. Sem registros, os gráficos aparecem vazios.
+5. Confira vídeos, cronômetro e persistência no seu aparelho.
 
-Tema escuro permanente. A atualização altera somente a apresentação visual.
+O armazenamento permanece local no navegador. A prévia externa usa dados sintéticos; eles não estão no sistema.
