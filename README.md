@@ -1,3 +1,3 @@
-# Projeto Maikon V1.5.0
+# Projeto Maikon V1.6.0 — Aplicativo instalável
 
-Musculação e corrida em português, tema escuro, personalização e recuperação. Aplicação estática. Publique index.html na raiz do GitHub Pages. Consulte LEIA-ME.md e RELATORIO.md.
+Aplicação estática em português, tema escuro, musculação A/B/C, corrida, cronômetro, gráficos e personalização. PWA com cache local e atualizações controladas. Publique todos os arquivos na raiz da branch main, mantendo a pasta icons. Consulte LEIA-ME.md e RELATORIO.md.

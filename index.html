@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Projeto Maikon — Treino de corpo inteiro A/B/C V1.5.0</title>
+<meta name="theme-color" content="#101923">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Maikon">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<title>Projeto Maikon — Treino de corpo inteiro A/B/C V1.6.0</title>
 <style>
 :root{--bg:#f4f7f9;--card:#fff;--text:#16202a;--muted:#65717d;--line:#d9e1e7;--accent:#0f5b8d;--accent2:#e8f2f8;--ok:#16834a;--danger:#b42318}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
@@ -65,13 +72,16 @@ input[type=checkbox]{accent-color:#318554}
 
 /* V1.5.0 */
 .personalGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.personalGrid label,.personalExercise label{display:block;font-size:13px;color:var(--muted)}.personalGrid select,.personalExercise select{margin-top:5px}.personalExercise{padding:10px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}.personalExercise p{font-size:13px;margin:8px 0 0;line-height:1.45}.personalExercise .advice{color:#a8d8ff}.personalExercise .caution{color:#ffd28a}.personalGrid .wide{grid-column:1/-1}.personalHint{font-size:13px;line-height:1.5}.personalExercise details summary{cursor:pointer;font-weight:700;padding:6px 0}.personalExercise label+label{margin-top:8px}@media(max-width:400px){.personalGrid{grid-template-columns:1fr}.personalGrid .wide{grid-column:auto}}
+/* V1.6.0 — instalação, sem interferir no cronômetro */
+.pwaPanel{display:flex;align-items:flex-start;gap:12px}.pwaPanel img{width:46px;height:46px;border-radius:12px;flex:none}.pwaContent{flex:1;min-width:0}.pwaContent h3{font-size:16px}.pwaContent p{font-size:13px;line-height:1.45;margin:5px 0 9px}.pwaActions{display:flex;flex-wrap:wrap;gap:8px}.pwaActions .btn{font-size:14px;min-height:44px}.pwaPanel [hidden]{display:none!important}.pwaUpdate{margin-top:8px;color:#ffd28a}.pwaHelp{padding-top:9px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top"><div><p class="eyebrow">PROJETO MAIKON • V1.5.0</p><h1 id="title">Musculação e corrida</h1></div></header>
+  <header class="top"><div><p class="eyebrow">PROJETO MAIKON • V1.6.0</p><h1 id="title">Musculação e corrida</h1></div></header>
 
   <section id="today" class="view active">
+    <div class="panel pwaPanel" id="pwaPanel"><img src="./icons/icon-192.png" alt="" width="46" height="46"><div class="pwaContent"><h3>Projeto Maikon no celular</h3><p class="muted" id="pwaStatus" role="status" aria-live="polite">Verificando disponibilidade do aplicativo…</p><div class="pwaActions"><button class="btn primary" id="pwaInstall" type="button">Instalar aplicativo</button><button class="btn" id="pwaCheck" type="button">Buscar atualização</button><button class="btn primary" id="pwaApply" type="button" hidden>Aplicar atualização</button></div><p id="pwaUpdateText" class="pwaUpdate" hidden role="status"></p><div class="pwaHelp" id="pwaHelp" hidden><p id="pwaInstructions"></p><p class="muted">Os registros ficam neste navegador/aparelho. Exporte uma cópia de segurança antes de instalar ou trocar de aparelho. Vídeos precisam de internet.</p></div></div></div>
     <div class="panel"><p id="date" class="muted" style="margin:0 0 4px"></p><h2 id="todayTitle">Hoje</h2><p id="todaySub" class="muted"></p><button id="openToday" class="btn primary" type="button">Abrir treino</button></div>
     <div class="panel"><h3>Como você está hoje?</h3><p id="personalHomeText" class="muted">Registre sua recuperação antes do treino.</p><button id="personalHome" class="btn" type="button">Objetivo e recuperação</button></div><div class="panel"><h3>Corrida · 5 km</h3><p id="runTodayText" class="muted"></p><button id="runHome" class="btn primary runLink">Abrir plano de corrida</button></div><div class="panel quick"><h3>Musculação</h3><div class="quickgrid"><button class="btn" data-quick="A">Treino A</button><button class="btn" data-quick="B">Treino B</button><button class="btn" data-quick="C">Treino C</button></div></div><div class="stats"><div class="stat"><span class="muted">Treinos salvos</span><strong id="count">0</strong><small>histórico total</small></div><div class="stat"><span class="muted">Peso recente</span><strong id="lastWeight">—</strong><small id="lastWeightDate">sem registro</small></div></div>
     <div class="panel"><h3>Semana</h3><div id="week"></div></div>
@@ -111,7 +121,7 @@ input[type=checkbox]{accent-color:#318554}
 <div class="panel" id="personalPanel"><p class="eyebrow">PERSONALIZAÇÃO · V1.5.0</p><h2>Meu objetivo</h2><form id="personalForm" class="personalGrid"><label class="wide">Prioridade atual<select id="personalGoal"><option value="balanced">Musculação e corrida</option><option value="strength">Força</option><option value="hypertrophy">Hipertrofia</option><option value="run">Desempenho na corrida</option><option value="health">Condicionamento e saúde</option></select></label><label>Tempo disponível por sessão<select id="personalTime"><option value="0">Não definido</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">60 minutos</option><option value="90">90 minutos</option></select></label><button class="btn primary" type="submit">Salvar preferência</button></form><p id="personalGoalHint" class="personalHint muted"></p><small class="muted">O objetivo é uma preferência de planejamento, não uma alteração automática do treino A/B/C ou da corrida.</small></div>
 <div class="panel" id="recoveryPanel"><h2>Recuperação de hoje</h2><p class="muted" id="recoveryDate"></p><form id="recoveryForm" class="personalGrid"><label>Sono<select id="recoverySleep" required><option value="">Selecione</option><option value="good">Bom</option><option value="fair">Regular</option><option value="poor">Ruim</option></select></label><label>Fadiga (0–10)<select id="recoveryFatigue" required><option value="">Selecione</option></select></label><label>Dor ou instabilidade?<select id="recoveryPain" required><option value="">Selecione</option><option value="no">Não</option><option value="yes">Sim</option></select></label><button class="btn primary" type="submit">Registrar hoje</button></form><p id="recoveryHint" class="personalHint muted"></p><small class="muted">Registro subjetivo, não avaliação médica. Dor no peito, desmaio ou falta de ar incomum: interrompa e procure atendimento.</small><details><summary>Últimos registros de recuperação</summary><div id="recoveryHistory" class="dashValues"></div></details></div>
     <div class="panel"><h2>Metas do plano original</h2><p class="muted">Referências do plano original; reavaliar junto ao plano de corrida antes de alterar calorias ou cargas.</p><p><strong>Calorias:</strong> ≈ 2.350 kcal/dia</p><p><strong>Proteína:</strong> ≈ 180 g/dia</p><p><strong>Passos:</strong> 7.000 → 8.000–9.000/dia</p><p><strong>Sono:</strong> 7,5–8,5 h/noite</p><p><strong>Progressão:</strong> ao atingir o topo da faixa de repetições com boa técnica, aumente a carga em ~2–5%.</p></div>
-    <div class="panel"><h3>Como usar este arquivo</h3><p>Repetições em reserva = quantas repetições ainda conseguiria executar com boa técnica. Evite aumentar cargas quando estiver fatigado. O plano original tem pernas nos três dias; ajuste com seu profissional antes de combinar com três corridas por semana.</p><p>Use o cronômetro com a página aberta. O tempo é recalculado ao retornar, mas som e vibração podem ser bloqueados com a tela bloqueada ou pelo navegador.</p><p class="muted">Este é um arquivo único. Abra pelo Chrome ou outro navegador compatível, de preferência em um endereço HTTPS. Os vídeos são reproduzidos pela internet. Os registros do treino funcionam sem internet quando o navegador permite armazenamento local. Os dados ficam salvos no navegador deste aparelho; exporte uma cópia de segurança antes de trocar de navegador, endereço ou arquivo.</p></div>
+    <div class="panel"><h3>Como usar este arquivo</h3><p>Repetições em reserva = quantas repetições ainda conseguiria executar com boa técnica. Evite aumentar cargas quando estiver fatigado. O plano original tem pernas nos três dias; ajuste com seu profissional antes de combinar com três corridas por semana.</p><p>Use o cronômetro com a página aberta. O tempo é recalculado ao retornar, mas som e vibração podem ser bloqueados com a tela bloqueada ou pelo navegador.</p><p class="muted">Abra o endereço publicado em HTTPS pelo Chrome ou Safari. A instalação e o acesso offline requerem todos os arquivos da versão no servidor. Os vídeos são reproduzidos pela internet. Os registros do treino funcionam sem internet quando o navegador permite armazenamento local. Os dados ficam salvos no navegador deste aparelho; exporte uma cópia de segurança antes de trocar de navegador, endereço ou arquivo.</p></div>
   </section>
 </div>
 
@@ -317,5 +327,6 @@ $('#dashGoMeasures').onclick=()=>$('#measureForm').scrollIntoView({behavior:'smo
 $('#localVideoNotice').hidden=location.protocol==='https:';$('#mDate').value=iso();const resume=['A','B','C'].map(w=>({w,x:guidedSessions[iso()+'_'+w]})).filter(({x})=>x&&x.active&&Number.isFinite(x.started)&&x.started>0&&x.started<=Date.now()).sort((a,b)=>(b.x.lastSeen||b.x.started)-(a.x.lastSeen||a.x.started))[0];if(resume){current=resume.w;guided=true;guidedIndex=Number.isInteger(resume.x.index)?resume.x.index:0}renderToday();renderWorkout();renderProgress();renderRunHistory();restoreTimer();if(resume)show('workouts');
 })();
 </script>
+<script src="./pwa.js" defer></script>
 </body>
 </html>
