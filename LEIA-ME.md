@@ -1,9 +1,8 @@
-# Atualização V1.4.0
+# Atualização V1.5.0
 
-1. Exporte a cópia de segurança na aba Progresso. Não envie esse JSON ao GitHub.
-2. Substitua index.html na raiz da branch main.
-3. Após a publicação, abra o mesmo endereço HTTPS pelo navegador.
-4. Abra Progresso, escolha o período e consulte seus indicadores. Sem registros, os gráficos aparecem vazios.
-5. Confira vídeos, cronômetro e persistência no seu aparelho.
+1. Exporte uma cópia de segurança no site atual.
+2. Substitua index.html na raiz da branch main do GitHub.
+3. Confira a versão publicada e teste os vídeos, cronômetro, histórico e novos recursos.
+4. Em Plano, registre objetivo e recuperação. Em Treinos, confirme a variante antes de preencher séries.
 
-O armazenamento permanece local no navegador. A prévia externa usa dados sintéticos; eles não estão no sistema.
+Não envie cópias JSON pessoais ao GitHub. A aplicação não ajusta cargas automaticamente.
