@@ -1,29 +1,24 @@
-# Projeto Maikon — V1.2.0 | Treino guiado
+# Projeto Maikon — V1.3.0 | Musculação + corrida
 
 ## Base e escopo
-- Base V1.1.6 RC1 validada pelo usuário. SHA Git do HTML local igual ao do `main/index.html` consultado no GitHub: `7d43c14b40327491f1172224ae1b11ce274a978c`.
-- PLAN, WEEK, catálogo e funções de vídeo e cronômetro foram comparados textualmente: permanecem idênticos.
-- Não houve alteração no repositório publicado. A versão estável permanece disponível até a atualização pelo usuário.
+- Base: V1.2.0 entregue anteriormente (arquivo local); não foi feita publicação no GitHub nem assumida sua validação física.
+- Fonte da corrida: Manual personalizado de corrida V2.0, páginas 3–14 e 16–17. Transcrição de 36 sessões, com 156,3 km estimados, datas originais de 22/12/2026 a 13/03/2027. A semana pode ser selecionada manualmente e a data realizada pode diferir da planejada.
+- Não foram modificados os 24 exercícios de musculação, suas séries, repetições, intervalos ou o catálogo de 19 referências. PLAN, VIDEOS, openGuide, renderWorkout e startTimer comparados por igualdade textual.
 
-## Alterações
-- `index.html`: modo guiado opcional, um exercício visível por vez, seleção direta, anterior/próximo; lista completa preservada.
-- Botões grandes para marcar/desmarcar séries, reutilizando o evento original que salva e inicia o descanso; cargas anteriores e registro manual preservados.
-- Progresso global e do exercício; confirmação de sessão incompleta preservada. Permite salvar treino parcial com uma série marcada mesmo sem carga/repetição preenchida.
-- Resumo após salvamento: exercícios completos, séries concluídas, repetições informadas nas séries marcadas e tempo desde iniciar modo guiado, incluindo pausas. Sem início registrado, tempo indisponível.
-- Mantida chave `treinoABC_funcional_v1` e estrutura de dados; campo opcional `durationSeconds` no histórico novo e chave separada `treinoABC_funcional_v1_guided_v1` para posição/início do dia. Retomada ao recarregar; importação/limpeza descarta metadados do modo guiado. Posição não incluída no backup. Finalização encerra descanso.
-- `LEIA-ME.md` e `RELATORIO.md` atualizados; README original preservado no ZIP completo.
+## Implementação
+- Nova aba Corrida e acesso na tela Hoje. Terça, quinta e sábado com plano de corrida, domingo de recuperação.
+- Treinos por semana, com distância, ritmo, velocidade, tempo, percepção de esforço e etapas de execução. Recuperação entre repetições. Totais são os previstos pelo manual, não uma exigência de cumprimento.
+- Registro manual por sessão: concluída, adaptada, não realizada; data, distância, tempo, pace calculado, esforço, fadiga, frequência cardíaca opcional e observações. Editar/excluir registro com confirmação.
+- Histórico e quadro de evolução semanal. Cada sessão planejada mantém um registro editável; não há múltiplas tentativas simultâneas por sessão.
+- Testes de 3 km, 5 km intermediário e final: campo separado para tempo do trecho. Referências de ritmo das semanas 9–12 calculadas pelo teste intermediário válido registrado; não alteram automaticamente os tempos impressos. Sem teste, orientação para repetir a fase 2. Não há promessa de alcançar 20 minutos.
+- Recomendações para conciliar a força e a corrida, evitar duplicação de exercícios de pernas, ajustar cargas por recuperação e evitar força pesada na semana 12. Não foi prescrito novo treino de musculação nem feita avaliação presencial.
+- Mesma chave localStorage; novo campo runs no estado, exportação formato 2. Cópias antigas sem corridas mantêm registros de corrida existentes; cópias novas substituem os registros após confirmação. Limpar tudo inclui corridas. Cópia de segurança antes da atualização recomendada. Dados são locais ao navegador, não há sincronização entre aparelhos.
 
-## Testes efetivamente executados
-- Node.js: sintaxe JavaScript aprovada. Comparação textual dos blocos de treino, calendário, vídeos e cronômetro: idênticos.
-- Chromium/Playwright em 320×640, 390×844 e 1280×800: lista A/B/C (8/7/9), iniciar modo guiado, um exercício visível, registro de carga/repetição, concluir série e iniciar descanso, contagem regressiva, pausa/retomada, navegação, janela de vídeo da remada com ID esperado e fechamento, retomada após reconstrução da página com dados armazenados, voltar à lista, trocar A/B/C, salvar parcial, resumo (1/21 séries e 10 repetições), histórico, medidas, exportação JSON, importação e cópia de cargas anteriores. Nenhuma exceção JavaScript nesse fluxo; largura conferida nas três resoluções.
-- Navegação HTTPS foi bloqueada pelo ambiente (`ERR_BLOCKED_BY_ADMINISTRATOR`). Testes executados com set_content, armazenamento em memória, simulação do ramo HTTPS e interceptação da exportação para inspecionar JSON. Não equivalem a testar armazenamento nativo ou download real. Vídeo testado apenas quanto ao elemento e URL, não reprodução.
+## Validação executada
+- Node.js: sintaxe JavaScript aprovada.
+- Conferência programática de 36 sessões: datas, distâncias por etapa e totais semanais conferidos com o manual; total 156,3 km. Volumes: 7.8, 9.1, 10.3, 9.9, 12.8, 14.1, 15.6, 12.4, 17.6, 17.6, 16.0, 13.1 km.
+- Chromium + Playwright: 320×640, 390×844, 1280×800; todos os testes abaixo passaram nas três dimensões: abrir 36 sessões, registrar corrida, calcular pace, recuperar registro em recarga simulada, registrar ausência, calcular ritmo por teste de 5 km, modo guiado, registro de séries, iniciar/pausar/encerrar descanso, abrir reprodutor da remada e fechar, resumo e histórico de musculação, medidas, exportação, restauração antiga e nova, limpar dados e ausência de erros JavaScript ou rolagem horizontal na tela testada.
+- Teste de navegação HTTPS no ambiente bloqueado com ERR_BLOCKED_BY_ADMINISTRATOR. Utilizado armazenamento simulado e condição HTTPS simulada; exportação inspecionada por Blob capturado. Não houve reprodução real de vídeo nem validação de som/vibração, armazenamento nativo, Safari ou Android físico. Esses testes permanecem pendentes no site publicado.
 
-## Pendências
-- Validar na URL real do GitHub Pages: reprodução e áudio de vídeos, áudio/vibração do descanso, armazenamento nativo e download de backup em celular/computador. Catálogo não foi trocado nem revalidado externamente.
-- Integração com corrida, gráficos avançados, personalização e PWA não implementados nesta etapa.
-
-## Publicação e reversão
-1. Exporte uma cópia de segurança no site atual.
-2. Substitua apenas `index.html` na raiz da branch `main` de `maikonvenicius07/projeto-maikon`. Faça commit. Não envie o ZIP fechado nem backup pessoal ao repositório público.
-3. Após publicação, abra https://maikonvenicius07.github.io/projeto-maikon/ e confira o cabeçalho V1.2.0.
-4. Teste lista, modo guiado, vídeos, cronômetro e salvamento. Se houver regressão, restaure o index.html do commit anterior; mantenha a mesma origem para acessar registros locais.
+## Publicação
+Substitua apenas index.html na raiz do repositório existente; nenhuma alteração na configuração Pages. Faça backup antes. Não publique cópias pessoais de dados. Não foi alterado o repositório automaticamente. Após publicação, valide corrida, vídeos, cronômetro e dados no aparelho. Para regressão, restaure o index.html anterior pelo histórico do GitHub e mantenha uma cópia de segurança dos dados novos; a versão anterior não interpreta o campo de corrida.

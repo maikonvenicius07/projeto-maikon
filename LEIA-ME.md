@@ -1,3 +1,8 @@
-# Projeto Maikon V1.2.0
-Abra pelo endereço HTTPS do GitHub Pages, não pelo visualizador HTML do Android. Em Treinos, escolha A, B ou C, toque em Iniciar treino guiado, registre as séries e avance. Ver lista completa retorna à interface original. Finalize e salve para ver o resumo.
-Antes da atualização, exporte uma cópia de segurança. Envie somente index.html à raiz de main. Não envie dados pessoais ao repositório público. Vídeos requerem internet. Consulte RELATORIO.md.
+# Atualização V1.3.0
+1. Exporte uma cópia de segurança na versão atual.
+2. Envie somente index.html à raiz do repositório, substituindo o anterior.
+3. Abra o site existente pelo Chrome; confira o cabeçalho V1.3.0.
+4. Acesse Corrida, escolha a semana e registre a sessão.
+5. Teste vídeos, cronômetro, histórico e exportação.
+
+O plano original de musculação continua disponível. Os ritmos de corrida são estimativas condicionadas à recuperação e ao teste intermediário. Não envie o ZIP fechado nem os seus dados pessoais ao GitHub.
