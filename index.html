@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Projeto Maikon — Treino de corpo inteiro A/B/C V1.3.0</title>
+<title>Projeto Maikon — Treino de corpo inteiro A/B/C V1.3.1</title>
 <style>
 :root{--bg:#f4f7f9;--card:#fff;--text:#16202a;--muted:#65717d;--line:#d9e1e7;--accent:#0f5b8d;--accent2:#e8f2f8;--ok:#16834a;--danger:#b42318}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
@@ -24,17 +24,47 @@
 .guidebox{padding:14px;max-height:90vh;max-height:90dvh;width:min(95vw,520px)}.guidehead{display:flex;align-items:flex-start;gap:8px;position:sticky;top:-14px;background:white;padding:7px 0;z-index:1}.guidehead h2{font-size:20px;flex:1;margin:0}.guidehead .btn{padding:2px 12px;font-size:25px;min-width:44px;min-height:44px}.guidebox #guideMeta{font-size:13px;margin:4px 0 10px}.demopair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.demopair figure{margin:0;background:#eef5f7;border:1px solid #dce7ea;border-radius:12px;padding:4px;text-align:center}.demopair svg{display:block;width:100%;height:auto;max-height:150px}.demopair figcaption{font-size:12px;font-weight:750;min-height:32px;display:flex;align-items:center;justify-content:center;padding:3px}.demotip{font-size:15px;line-height:1.4;margin:8px 0}.muscles{font-size:12px;font-weight:700;color:#176573;margin:8px 0 0}.guideSafety{font-size:12px;color:#65717d;margin:8px 0}.guidefooter{bottom:-14px;padding:7px 0 8px;z-index:2}.demosection+ .demosection{border-top:1px solid #d9e1e7;margin-top:12px;padding-top:8px}.demosection h3{font-size:15px;margin:4px 0}.quickgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.quickgrid .btn{padding:8px 3px;color:var(--accent);font-size:14px}.quick h3{font-size:17px}.guidebtn{color:var(--accent);background:var(--accent2);border-color:#c6e0ed}
 
 .videoFrame{width:100%;aspect-ratio:16/9;min-height:200px;height:auto;display:block;border:0;border-radius:12px;background:#121820;margin:8px 0 12px}.videoLink{display:flex;justify-content:center;width:100%;box-sizing:border-box}.videoNote{font-size:13px;color:var(--muted);line-height:1.45;margin:9px 0}.guidebox #guideVisual select{margin-bottom:8px}
-/* V1.3.0 — treino guiado, sem substituir a lista original */
+/* V1.3.1 — treino guiado, sem substituir a lista original */
 [hidden]{display:none!important}.guided-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.guided-controls .btn{flex:1}.guided-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.guided-nav .btn{min-height:48px}.guided-kicker{font-size:13px;font-weight:750;color:var(--accent);margin:0 0 8px}.guided-title{font-size:18px;margin:4px 0}.guided-jump{margin:10px 0}.guided-active .exercise:not(.guided-visible){display:none}.guided-active .exercise{border-color:#b8d5e3;box-shadow:0 3px 14px #16202a0b}.guided-active .ex-title{font-size:21px}.guided-active .setrow{grid-template-columns:1fr 1fr;gap:7px;padding:8px;border:1px solid var(--line);border-radius:10px}.guided-active .setrow strong{grid-column:1/-1;font-size:14px}.guided-active .setrow .setdone{display:none}.guided-active .series-action{grid-column:1/-1;display:block;width:100%;min-height:44px}.series-action{display:none}.guided-active .series-action[aria-pressed=true]{background:#eaf7ef;color:#176b41;border-color:#91c5a7}.guided-active .actions .linkbtn,.guided-active .actions .btn{flex:1;justify-content:center;text-align:center}.guided-active .last{font-size:14px}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.summary-grid .stat strong{font-size:23px}.summary-grid .stat{min-width:0}.guided-active .ex-head>.done{display:none}.guided-active .ex-body{width:100%}.summarybox{max-width:440px}.summarybox .btn{width:100%}.guided-active .ex-body{display:flex;flex-direction:column}.guided-active .ex-body .actions{order:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.guided-active .ex-body .actions .linkbtn,.guided-active .ex-body .actions .btn{font-size:14px;overflow-wrap:normal}.guided-active .ex-body .sets{order:1}.guided-active #exercises{scroll-margin-top:8px}.guided-active .guided-nav{scroll-margin-bottom:200px}
 
 /* V1.3 — módulo de corrida independente do modo guiado */
 .bottom .nav{gap:2px;flex-wrap:nowrap}.navbtn{min-width:0;padding:5px 1px;font-size:clamp(10px,2.7vw,13px)}
 .runHero{background:linear-gradient(135deg,#103f56,#176c61);color:white;border:0}.runHero p{margin:6px 0}.runHero h2{font-size:24px}.runHero .muted{color:#daeeeb}.runWeek{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}.runWeek select{min-width:0}.runCard{border-left:4px solid #249477}.runCard.quality{border-left-color:#ce8731}.runCard.test{border-left-color:#9466ad}.runCard h3{font-size:19px;margin:5px 0}.runCard .btn{width:100%;margin-top:10px}.runTag{font-size:12px;font-weight:750;color:#176c61}.runMetrics{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.runMetrics span{background:#eef5f7;padding:6px 8px;border-radius:8px;font-size:13px;font-weight:700}.runStep{border-top:1px solid var(--line);padding:10px 0}.runStep strong{display:block}.runStep small{display:block;color:var(--muted);line-height:1.5}.runNote{background:#fff5df;border-radius:10px;padding:10px;font-size:14px;line-height:1.4}.runSaved{color:var(--ok);font-weight:750}.runForm label{display:block;font-size:13px}.runForm textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit}.runForm .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.runForm .btn{width:100%;margin-top:8px}.runForm input{min-width:0}.runForm .full{grid-column:1/-1}.runTable{width:100%;border-collapse:collapse;font-size:13px}.runTable td,.runTable th{padding:8px 3px;text-align:left;border-bottom:1px solid var(--line)}.runTable th{color:var(--muted)}.runSummary{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.runSummary strong{font-size:19px}.runForm input[type=checkbox]{width:20px;min-height:20px;vertical-align:middle}.runForm .runDelete{color:var(--danger)}.runLink{width:100%;margin-top:8px}.runForm .btn{white-space:normal}
+
+/* V1.3.1 — tema escuro permanente; somente apresentação. */
+:root{color-scheme:dark;--bg:#0b111b;--card:#151e2c;--text:#edf3fa;--muted:#aab9ca;--line:#3b4a60;--accent:#86c5ff;--accent2:#20344c;--ok:#6ee0a1;--danger:#ff9b94;--primary:#245a8d;--field:#0e1724}
+html{background:var(--bg)}
+.tab.active,.btn.primary{background:var(--primary);border-color:#508ac0;color:#fff}
+input,select,.runForm textarea{background:var(--field);color:var(--text);border-color:var(--line)}
+input::placeholder,textarea::placeholder{color:#a0aec0;opacity:1}
+.linkbtn,.restbar,.guidebox,.guidehead,.guidefooter{background:var(--card);color:var(--text)}
+.linkbtn{color:var(--accent)}
+.bottom{background:#111a27f7}
+.weekrow,.demosection+ .demosection{border-color:var(--line)}
+.exercise.done,.setrow.is-done{background:#183329;border-color:#50876a}
+.guided-active .exercise{border-color:#405a77;box-shadow:none}
+.guided-active .series-action[aria-pressed=true]{background:#183329;color:#91efb7;border-color:#50876a}
+.guidebtn{color:var(--accent);background:var(--accent2);border-color:#436382}
+.guidebox::backdrop{background:#030710c9}
+.restbar{box-shadow:0 -4px 20px #0006}
+.toast{background:#283b53;border:1px solid #506781;color:var(--text)}
+.danger{background:#302127;border-color:#965b5b;color:var(--danger)}
+.runHero{background:linear-gradient(135deg,#122a42,#134137);color:#f1f8ff;border:1px solid #35645c}
+.runHero .muted{color:#c3ddd9}
+.runMetrics span{background:#23354a;color:var(--text)}
+.runTag,.muscles{color:#78dbb6}
+.runNote{background:#342b1d;color:#ffe5ab;border:1px solid #79623b}
+.guideSafety{color:var(--muted)}
+.demopair figure{background:#223347;border-color:var(--line)}
+.progressline{background:#344359}
+.btn:focus-visible,.linkbtn:focus-visible,.navbtn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #9cd3ff;outline-offset:2px}
+input[type=checkbox]{accent-color:#318554}
+
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top"><div><p class="eyebrow">PROJETO MAIKON • V1.3.0</p><h1 id="title">Musculação e corrida</h1></div></header>
+  <header class="top"><div><p class="eyebrow">PROJETO MAIKON • V1.3.1</p><h1 id="title">Musculação e corrida</h1></div></header>
 
   <section id="today" class="view active">
     <div class="panel"><p id="date" class="muted" style="margin:0 0 4px"></p><h2 id="todayTitle">Hoje</h2><p id="todaySub" class="muted"></p><button id="openToday" class="btn primary" type="button">Abrir treino</button></div>
