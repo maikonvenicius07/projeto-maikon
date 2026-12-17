@@ -1,8 +1,8 @@
-/* Projeto Maikon — V1.6.0. Aumente a versão do cache a cada publicação. */
+/* Projeto Maikon — V1.7.0. Aumente a versão do cache a cada publicação. */
 'use strict';
 const SCOPE = new URL(self.registration.scope);
 const PREFIX = 'maikon-shell:' + SCOPE.pathname + ':';
-const CACHE = PREFIX + '1.6.0';
+const CACHE = PREFIX + '1.7.0';
 const INDEX = new URL('index.html', SCOPE).href;
 const ASSETS = ['index.html','pwa.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png'].map(p=>new URL(p,SCOPE).href);
 const assetSet = new Set(ASSETS);
@@ -13,7 +13,7 @@ self.addEventListener('install', event => {
     try {
       await cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));
       const index=await cache.match(INDEX);
-      if (!index || !(await index.text()).includes('PROJETO MAIKON • V1.6.0')) throw new Error('Versão incompleta no servidor');
+      if (!index || !(await index.text()).includes('PROJETO MAIKON • V1.7.0')) throw new Error('Versão incompleta no servidor');
     } catch(error) { await caches.delete(CACHE); throw error; }
   })());
   // Do not force a reload or interrupt a workout on install.

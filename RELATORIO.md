@@ -1,39 +1,23 @@
-# Relatório técnico — Projeto Maikon V1.6.0
+# Projeto Maikon — V1.7.0 | Editor de treinamentos
 
 ## Base e escopo
-Base local: V1.5.0 entregue na conversa. Não foi consultada nem alterada a versão atualmente publicada no repositório. A atualização é aditiva e inclui PWA, sem alterar a prescrição ou a lógica de treino. O tema escuro e a interface em PT-BR foram mantidos.
+Base: ZIP completo V1.6.0. Tema escuro e idioma PT-BR. Nenhuma alteração no GitHub foi executada. O editor oferece planejamento manual e não é uma prescrição automática de exercícios.
+
+## Implementação
+- Aba Plano → Meus treinos, também acessível na tela Hoje e em Treinos. Criar do zero ou copiar A/B/C; nome e dia da semana (ou dia livre); 1–24 exercícios escolhidos da biblioteca original de 24 posições, com as demonstrações e variações existentes.
+- Ajustar de 1 a 8 séries, faixa de 1 a 50 repetições e descanso de 30 a 300 segundos; alterar a ordem, adicionar e excluir exercícios. Ao copiar um treino, o intervalo em faixa é convertido ao limite superior (mesmo valor que o cronômetro original usa); o original continua intacto.
+- Na agenda, um treino personalizado atribuído ao dia tem prioridade de abertura; outros treinos personalizados e A/B/C permanecem acessíveis manualmente. O plano de corrida não muda. Avisos sobre dias de corrida e descanso.
+- Execução usa as telas já existentes, tradicional e guiada, vídeos, variantes, registro de séries, descanso automático e resumo. Histórico e gráficos incluem os treinos personalizados.
+- Identificadores imutáveis por revisão. Editar cria novo identificador e arquiva a revisão anterior; excluir um exercício não desloca registros antigos para outro exercício. Arquivamento é reversível por cópia da revisão, não destruição dos dados. Cargas e sugestões não migram entre revisões automaticamente. É possível abrir revisões antigas e concluir rascunhos. Não há exclusão definitiva individual de revisões nesta versão.
+- Dados editoriais no mesmo localStorage (chave treinoABC_funcional_v1), incluindo na cópia de segurança v3. Importação antiga aceita sem descartar definições do editor; a restauração substitui o histórico de musculação como antes, e corrida somente quando presente. Exporte antes de importar. O botão Limpar tudo inclui os treinos personalizados mediante confirmação.
+- Novo identificador de cache 1.7.0 e marcador correspondente no service worker. PWA mantém a lógica anterior.
 
 ## Arquivos
-- index.html: metadados do manifesto e ícones, painel de instalação/estado/atualização, carregamento de pwa.js, número da versão. O bloco JavaScript anterior permanece idêntico byte a byte.
-- manifest.webmanifest: nome, idioma, display standalone, start_url/scope relativos à pasta do GitHub Pages, ícones 192 e 512 e opção maskable.
-- icons/: quatro PNGs originais (180, 192, 512, maskable 512). Ícone de halter.
-- pwa.js: registro do service worker, instruções Android/iOS, diálogo nativo quando disponível, informação de conexão e atualização com confirmação explícita.
-- sw.js: pré-cache de sete recursos, verificação do marcador da versão do HTML, limpeza seletiva do cache por escopo, leitura offline de rotas da aplicação, sem interceptar YouTube ou outras origens. Falha de instalação não ativa novo worker. Nenhuma alteração em localStorage.
-- .nojekyll, README.md, LEIA-ME.md, RELATORIO.md: publicação estática e documentação.
-
-## Regras de preservação
-Mantidos PLAN, VIDEOS, DEMO_MAP, RUN_PLAN, WEEK e todas as funções anteriores: 24 exercícios, 19 referências, 36 sessões de corrida, cronômetro, modo guiado, variantes, recuperação, painel, importação/exportação. Mesmas chaves de armazenamento. A migração de PWA não copia dados entre contextos isolados; faça backup antes da instalação.
+Alterados: index.html, sw.js, LEIA-ME.md, README.md, RELATORIO.md. Demais arquivos mantidos byte a byte. ZIP incremental contém somente esses cinco arquivos, a serem substituídos na raiz do repositório; ZIP completo inclui ícones e manifesto.
 
 ## Testes efetivamente executados
-- Node.js --check: JS original, pwa.js e sw.js, aprovados.
-- Comparação literal do bloco JS original V1.5.0 × V1.6.0, idêntico; verificação de manifesto JSON e dimensões PNG, aprovadas.
-- Node.js VM com CacheStorage, fetch, eventos e APIs do worker simulados: precache dos 7 recursos, falha de instalação se arquivo ausente ou índice de versão antiga, navegação offline na raiz e index.html com query, recursos estáticos, não interceptação de YouTube/rota não relacionada/POST, limpeza apenas do prefixo deste app, mensagem de ativação explícita e resposta 503 sem cache: aprovados.
-- Node.js VM com APIs do navegador simuladas: instruções Android, beforeinstallprompt, appinstalled, status de conexão, check de atualização, cancelamento/aceitação e reload após troca de controlador: aprovados.
-- Chromium/Playwright (about:blank + HTML injetado; armazenamento simulado; pwa.js injetado como script): 320×640, 390×844, 1280×800. Navegação, ajuda de instalação fora de HTTPS, objetivos, recuperação, variante, rascunho, marcação de série, cronômetro/pausa, modo guiado, corrida 12 semanas, painel, ausência de overflow e erros JS: aprovados. Dados fictícios em testes apenas.
-- Testes de regressão adicionais: sugestões condicionais, bloqueio por dor, separação por variante, importação de backup legado e exportação com dados de personalização: aprovados no ambiente simulado.
-- Tentativa de teste real por HTTP localhost com Chromium: falhou com net::ERR_BLOCKED_BY_ADMINISTRATOR. Não foi possível registrar um service worker real nesse ambiente. Não houve instalação real, modo avião físico ou reprodução real do YouTube.
+Node.js: verificação sintática dos scripts principal, pwa.js e sw.js. Comparação textual confirmou identidade de PLAN, VIDEOS, DEMO_MAP, RUN_PLAN, bloco do cronômetro e funções do player; pwa.js e manifesto idênticos; sw.js difere apenas pela versão.
+Chromium/Playwright: carregamento do HTML via set_content, armazenamento local simulado (HTTP local bloqueado pelo ambiente); criação por cópia, edição de séries e descanso, mudança de ordem, adição/remoção de exercícios, criação do zero, rejeição de faixa de repetições invertida, arquivamento, criação de nova revisão, preservação do registro anterior, execução guiada, seleção de variação, registro de carga e repetição, conclusão de série e início/pausa/encerramento do cronômetro, reinicialização simulada do HTML preservando sessão e carga, salvamento e resumo, histórico e opções do painel, exportação e importação de JSON, importação antiga, limpeza confirmada, contagem A/B/C (8/7/9) e acesso à corrida. Conferência de ausência de estouro horizontal na tela do editor em 360, 390 e 1280 px. Sem erros JavaScript de página nos testes finais. Prévia capturada no Chromium com dados de teste; não são incluídos no sistema.
 
-## Pendências e critérios de aceitação
-1. Publicar o conjunto completo via GitHub Pages HTTPS. Confirmar que todos os arquivos são servidos no escopo /projeto-maikon/.
-2. Android Chrome e iPhone Safari: instalação, ícone, reabertura em standalone, acesso offline após cache, atualização quando nova release disponível.
-3. Validar dados anteriores, vídeo online, relógio de descanso e backup no aparelho físico. O funcionamento dos recursos offline está implementado e simulado, mas não certificado em dispositivo real. O navegador/OS pode descartar cache ou separar armazenamento em app instalado.
-4. Não avançar para funcionalidades novas antes de validar esses critérios.
-
-## Referências
-- MDN, Making PWAs installable: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable
-- MDN, Browser web app installation concepts: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing
-- web.dev, Service workers: https://web.dev/learn/pwa/service-workers
-- web.dev, Update: https://web.dev/learn/pwa/update
-
-## Próxima etapa prevista
-V1.7.0 — Editor inteligente de treinamentos, após validação da V1.6.0.
+## Pendências e limites
+Reprodução real do YouTube, persistência em navegador/aparelho físico, instalação PWA, cache offline e atualização real no GitHub Pages não foram testados nesta execução. A biblioteca não foi ampliada; novos exercícios fora dela exigem cadastro em versão futura. Sem sincronização em nuvem. A ordem, séries e dias podem ser personalizados, mas a adequação esportiva das escolhas depende de avaliação individual. Cópias V1.7.0 contendo treinos personalizados não são compatíveis com a validação de importação das versões anteriores; exporte também uma cópia da versão anterior antes de atualizar. Não confundir revisão arquivada com treino apagado.
